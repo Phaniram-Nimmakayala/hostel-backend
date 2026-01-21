@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Bookings - Hostel Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.2/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    /* Page Background */
+    body {
+      background-color: #f9fafb;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 1rem 0;
+      margin-bottom: 2rem;
+    }
+
+    nav h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #111827;
+      margin: 0;
+    }
+
+    nav a {
+      color: #2563eb;
+      text-decoration: underline;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: #1d4ed8;
+    }
+
+    /* Page Title */
+    .page-title {
+      font-size: 1.875rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+
+    /* Table Container */
+    #tableContainer {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Table Styling */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: auto;
+    }
+
+    /* Table Header */
+    thead {
+      background-color: #5145cd;
+      color: white;
+    }
+
+    thead th {
+      padding: 0.875rem 1rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border: none;
+    }
+
+    /* Table Body */
+    tbody td {
+      padding: 0.75rem 1rem;
+      font-size: 0.875rem;
+      color: #374151;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Row Hover Effect */
+    tbody tr:hover {
+      background-color: #f9fafb;
+    }
+
+    /* Alternating Row Colors */
+    tbody tr:nth-child(even) {
+      background-color: #fafafa;
+    }
+
+    /* Column Specific Styling */
+    tbody td:first-child {
+      font-weight: 600;
+      color: #111827;
+    }
+
+    tbody td:nth-child(4) {
+      font-weight: 600;
+      color: #5145cd;
+    }
+
+    tbody td:nth-child(5) {
+      font-weight: 600;
+      color: #059669;
+    }
+
+    /* Delete Button Styling */
+    .delete-btn {
+      background-color: #ef4444;
+      color: white;
+      border: none;
+      padding: 0.4rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .delete-btn:hover {
+      background-color: #dc2626;
+    }
+
+    .delete-btn:active {
+      background-color: #b91c1c;
+    }
+
+    /* Status Messages Styling */
+    #loadingMessage,
+    #noBookingsMessage,
+    #errorMessage {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+      font-size: 1rem;
+      color: #6b7280;
+    }
+    
+    #errorMessage {
+      color: #ef4444;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      thead th {
+        font-size: 0.75rem;
+        padding: 0.625rem 0.5rem;
+      }
+
+      tbody td {
+        font-size: 0.8125rem;
+        padding: 0.625rem 0.5rem;
+      }
+
+      .page-title {
+        font-size: 1.5rem;
+      }
+
+      .delete-btn {
+        padding: 0.3rem 0.5rem;
+        font-size: 0.75rem;
+      }
+    }
+
+    /* Custom Scrollbar */
+    #tableContainer::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    #tableContainer::-webkit-scrollbar-track {
+      background: #f3f4f6;
+    }
+
+    #tableContainer::-webkit-scrollbar-thumb {
+      background: #d1d5db;
+      border-radius: 4px;
+    }
+
+    #tableContainer::-webkit-scrollbar-thumb:hover {
+      background: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="max-w-6xl mx-auto px-4 flex justify-between items-center">
+      <h1>Hostel Management</h1>
+      <a href="/">Back to Rooms</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="max-w-6xl mx-auto px-4">
+    <h1 class="page-title">All Room Bookings</h1>
+    
+    <!-- Status Messages -->
+    <div id="loadingMessage">Loading bookings...</div>
+    <div id="noBookingsMessage">No bookings have been made yet.</div>
+    <div id="errorMessage">Failed to load bookings. Please check your connection and try again.</div>
+    
+    <!-- Bookings Table -->
+    <div id="tableContainer" class="overflow-x-auto">
+      <table>
+        <thead>
+          <tr>
+            <th>NAME</th>
+            <th>MOBILE</th>
+            <th>EMAIL</th>
+            <th>ROOM ID</th>
+            <th>COST</th>
+            <th>BOOKED AT</th>
+            <th>ACTION</th>
+          </tr>
+        </thead>
+        <tbody id="bookingsTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // Delete booking function
+    async function deleteBooking(bookingId, rowElement) {
+      if (!confirm('Are you sure you want to delete this booking?')) {
+        return;
+      }
+
+      try {
+        const res = await fetch(`http://localhost:3000/bookings/${bookingId}`, {
+          method: 'DELETE'
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP error! Status: ${res.status}`);
+        }
+
+        const data = await res.json();
+
+        if (data.ok) {
+          // Remove the row from the table
+          rowElement.remove();
+          
+          // Check if table is now empty
+          const tableBody = document.getElementById('bookingsTable');
+          if (tableBody.children.length === 0) {
+            document.getElementById('tableContainer').style.display = 'none';
+            document.getElementById('noBookingsMessage').style.display = 'block';
+          }
+
+          console.log('✅ Booking deleted successfully');
+        } else {
+          alert('Failed to delete booking. Please try again.');
+        }
+      } catch (err) {
+        console.error('Error deleting booking:', err);
+        alert('Error deleting booking. Please check your connection and try again.');
+      }
+    }
+
+    async function loadBookings() {
+      const tableContainer = document.getElementById('tableContainer');
+      const tableBody = document.getElementById('bookingsTable');
+      const loadingMessage = document.getElementById('loadingMessage');
+      const noBookingsMessage = document.getElementById('noBookingsMessage');
+      const errorMessage = document.getElementById('errorMessage');
+
+      // 1. Show loading state and hide everything else
+      loadingMessage.style.display = 'block';
+      tableContainer.style.display = 'none';
+      noBookingsMessage.style.display = 'none';
+      errorMessage.style.display = 'none';
+      
+      try {
+        const res = await fetch('http://localhost:3000/bookings');
+        
+        if (!res.ok) {
+          throw new Error(`HTTP error! Status: ${res.status}`);
+        }
+        
+        const data = await res.json();
+
+        // 2. Hide loading message
+        loadingMessage.style.display = 'none';
+
+        if (data.bookings && data.bookings.length > 0) {
+          // 3a. If bookings exist, show the table
+          tableContainer.style.display = 'block';
+          tableBody.innerHTML = '';
+
+          // Sort bookings by ID
+          data.bookings.sort((a, b) => a.id - b.id);
+
+          // Populate table with sorted data
+          data.bookings.forEach((b) => {
+            const dbDate = new Date(b.booked_at);
+            const formattedDate = dbDate.toLocaleDateString('en-IN', {
+              day: '2-digit',
+              month: 'short',
+              year: 'numeric',
+              timeZone: 'Asia/Kolkata'
+            });
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+              <td>${b.name}</td>
+              <td>${b.mobile}</td>
+              <td>${b.email}</td>
+              <td>${b.room_id}</td>
+              <td>₹${b.cost.toLocaleString()}</td>
+              <td>${formattedDate}</td>
+              <td>
+                <button class="delete-btn" onclick="deleteBooking(${b.id}, this.parentElement.parentElement)">
+                  Delete
+                </button>
+              </td>
+            `;
+            tableBody.appendChild(row);
+          });
+        } else {
+          // 3b. If no bookings, show the 'no bookings' message
+          noBookingsMessage.style.display = 'block';
+        }
+      } catch (err) {
+        // 4. If an error occurs, hide loading and show error message
+        console.error('Error loading bookings:', err);
+        loadingMessage.style.display = 'none';
+        errorMessage.style.display = 'block';
+      }
+    }
+
+    // Load bookings on page load
+    loadBookings();
+
+    // Auto-refresh every 30 seconds
+    setInterval(loadBookings, 30000);
+  </script>
+</body>
+</html>

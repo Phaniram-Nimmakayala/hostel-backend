@@ -1,0 +1,31 @@
+:root { --brand:#4f46e5; --brand2:#10b981; }
+    body { font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:#0f172a; }
+    .glass { background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border-radius: 1rem; box-shadow: 0 20px 40px rgba(0,0,0,0.06); }
+    .btn-brand { background-image: linear-gradient(90deg, var(--brand), var(--brand2)); color:#fff; }
+    .btn-brand:hover { filter: brightness(1.05); }
+    .hero-bg {
+      background-image: url('https://images.unsplash.com/photo-1709696827608-56fa598f5d7d?q=80&w=1600&auto=format&fit=crop');
+      background-size: cover; background-position:center; position: relative;
+    }
+    .hero-overlay { position:absolute; inset:0; background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.6)); }
+    .container-px { padding-left: 1rem; padding-right: 1rem; }
+    /* Navbar: solid background (no backdrop-blur) to avoid text ghosting on scroll */
+    .nav-solid { background:#ffffff; border-bottom:1px solid #e5e7eb; }
+    .brand { color:#4338ca; font-weight:700; letter-spacing:.2px; will-change:transform; transform:translateZ(0); }
+
+.glass {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 1rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,.06);
+    transition: transform 0.3s;
+  }
+  .glass:hover { transform: scale(1.05); }
+  .badge { font-size:.75rem; padding:.15rem .5rem; border-radius:.5rem; display:inline-block; margin-bottom:0.5rem; }
+  .badge-green{background:#dcfce7;color:#166534}
+  .badge-red{background:#fee2e2;color:#991b1b}
+  .price{color:#0284c7;}
+  @media (max-width: 640px) {
+    #roomsGrid { grid-template-columns: 1fr !important; }
+    h2 { font-size: 2rem; }
+  }
